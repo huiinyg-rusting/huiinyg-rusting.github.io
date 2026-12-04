@@ -1,0 +1,10 @@
+name = "xuan"
+description = "Modern, pretty, and clean theme"
+license = "MIT"
+homepage = "https://github.com/jhq223/xuan"
+min_version = "0.23.6"
+demo = "https://xuan-theme.jhq223.workers.dev"
+
+[author]
+name = "jhq223"
+homepage = "https://blog.guiio.com"

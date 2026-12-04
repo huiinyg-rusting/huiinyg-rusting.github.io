@@ -1,0 +1,69 @@
+{% set giscus = config.extra?.giscus %}
+{% if giscus?.repo and giscus?.repo_id and giscus?.category and giscus?.category_id %}
+<section id="comments">
+	<h2>评论</h2>
+	<div class="giscus"></div>
+	<script>
+	(() => {
+		const container = document.querySelector("#comments .giscus");
+		const darkPreference = window.matchMedia("(prefers-color-scheme: dark)");
+		const theme = () => {
+			const selected = document.documentElement.getAttribute("data-theme");
+			const dark = selected === "dark" || (selected !== "light" && darkPreference.matches);
+			return dark
+				? '{{ get_url(path="giscus-dark.css") }}'
+				: '{{ get_url(path="giscus-light.css") }}';
+		};
+		const syncTheme = () => {
+			const frame = container.querySelector("iframe.giscus-frame");
+			if (frame?.contentDocument === null) {
+				frame.contentWindow.postMessage(
+					{ giscus: { setConfig: { theme: theme() } } },
+					"https://giscus.app"
+				);
+			}
+		};
+		let observedFrame;
+		const syncFrame = () => {
+			const frame = container.querySelector("iframe.giscus-frame");
+			if (frame && frame !== observedFrame) {
+				observedFrame = frame;
+				frame.addEventListener("load", syncTheme);
+			}
+			syncTheme();
+		};
+		const loadGiscus = () => {
+			const script = document.createElement("script");
+			script.src = "https://giscus.app/client.js";
+			script.async = true;
+			script.crossOrigin = "anonymous";
+			Object.assign(script.dataset, {
+				repo: "{{ giscus.repo }}",
+				repoId: "{{ giscus.repo_id }}",
+				category: "{{ giscus.category }}",
+				categoryId: "{{ giscus.category_id }}",
+				mapping: "pathname",
+				strict: "0",
+				reactionsEnabled: "1",
+				emitMetadata: "0",
+				inputPosition: "bottom",
+				theme: theme(),
+				lang: "zh-CN"
+			});
+			container.append(script);
+		};
+		new MutationObserver(syncFrame).observe(container, { childList: true, subtree: true });
+		new MutationObserver(syncTheme).observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ["data-theme"]
+		});
+		darkPreference.addEventListener("change", syncTheme);
+		if (document.readyState === "loading") {
+			document.addEventListener("DOMContentLoaded", loadGiscus, { once: true });
+		} else {
+			loadGiscus();
+		}
+	})();
+	</script>
+</section>
+{% endif %}
