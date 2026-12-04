@@ -1,0 +1,60 @@
+# The URL the site will be built for
+base_url = "https://huiinyg-rusting.github.io/"
+
+# The title used in the browser tab and theme metadata
+title = "huiinyg-rusting 的博客"
+description = "记录学习、实践与思考的个人博客。"
+default_language = "zh-Hans"
+
+# Whether to automatically compile all Sass files in the sass directory
+compile_sass = true
+
+# Zola's built-in search index does not support Chinese.
+build_search_index = false
+
+# Enable the Atom and RSS feeds used by the theme navigation.
+generate_feeds = true
+feed_filenames = ["rss.xml", "atom.xml"]
+
+# The theme used for the site
+theme = "xuan"
+
+[markdown]
+github_alerts = true
+
+[markdown.highlighting]
+theme = "github-dark"
+
+[extra]
+accent_color = "#5383c3ff"
+accent_color_dark = "#8ab9e8"
+bundled_fonts = true
+source_url = "https://github.com/huiinyg-rusting/huiinyg-rusting.github.io"
+search = true
+show_reading_time = true
+show_copy_button = true
+styles = ["reader-preferences.css", "particles.css"]
+scripts = ["particles.js"]
+
+[extra.giscus]
+repo = "huiinyg-rusting/huiinyg-rusting.github.io"
+repo_id = "R_kgDOTx2-2Q"
+category = "General"
+category_id = "DIC_kwDOTx2-2c4DMpVw"
+
+[extra.goatcounter]
+user = "huiinyg-rusting"
+host = "goatcounter.com"
+
+[extra.nav]
+links = [
+  { url = "@/blog/_index.md", name = "博客" },
+  { url = "@/archive/_index.md", name = "归档" },
+]
+show_theme_switcher = true
+show_feed = true
+show_repo = true
+
+[extra.footer]
+show_copyright = true
+show_powered_by = true

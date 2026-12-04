@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+{{ section?.content | safe }}
+
+{% set blog = get_section(path="blog/_index.md", lang=lang) %}
+{% set posts = blog.pages | sort(attribute="date") | reverse %}
+{% if posts | length > 0 %}
+{%- set date_format = <xuan.translate key={"date_format"} default={"MMMM dd, y"} language_strings={language_strings} lang={lang} /> -%}
+{%- set date_locale = <xuan.translate key={"date_locale"} default={"en_US"} language_strings={language_strings} lang={lang} /> -%}
+<section aria-labelledby="latest-posts">
+	<header class="page-heading">
+		<h2 id="latest-posts">最新文章</h2>
+	</header>
+	<div id="article-list">
+		{% for post in posts %}
+		{% if loop.index <= 3 %}
+		<article>
+			<a href="{{ post.permalink | safe }}" aria-label="{{ post.title }}"></a>
+			<h3>{{ post.title }}</h3>
+			{% if post.description %}
+			{{ post.description | markdown | safe }}
+			{% endif %}
+			{% if post.date %}
+			<div class="details">
+				<small>
+					<time datetime="{{ post.date }}" pubdate>
+						{{ post.date | date(format=date_format, locale=date_locale) }}
+					</time>
+				</small>
+			</div>
+			{% endif %}
+		</article>
+		{% endif %}
+		{% endfor %}
+	</div>
+</section>
+{% endif %}
+{% endblock content %}
