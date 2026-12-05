@@ -2,4 +2,4 @@
 set -eu
 
 zola build
-npx pagefind --site public
+npx pagefind --site docs
