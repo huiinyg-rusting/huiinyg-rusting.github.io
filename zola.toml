@@ -1,5 +1,6 @@
 # The URL the site will be built for
 base_url = "https://huiinyg-rusting.github.io/"
+output_dir = "docs"
 
 # The title used in the browser tab and theme metadata
 title = "huiinyg-rusting 的博客"

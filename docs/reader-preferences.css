@@ -1,0 +1,64 @@
+:root {
+	--reader-font-family: "Inter Variable", var(--font-system-ui), var(--font-emoji);
+	--reader-line-height: 1.75;
+	--reader-letter-spacing: 0.02em;
+}
+
+:root[data-font="system"] {
+	--reader-font-family: var(--font-system-ui), var(--font-emoji);
+}
+
+:root[data-font="serif"] {
+	--reader-font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC",
+		"SimSun", serif;
+}
+
+:root[data-font="mono"] {
+	--reader-font-family: "JetBrains Mono", var(--font-monospace-code);
+}
+
+:root[data-reading-spacing="relaxed"] {
+	--reader-line-height: 1.9;
+	--reader-letter-spacing: 0.04em;
+}
+
+:root[data-reading-spacing="wide"] {
+	--reader-line-height: 2;
+	--reader-letter-spacing: 0.06em;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.timeline-year {
+	font-family: var(--reader-font-family);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	letter-spacing: 0;
+}
+
+article[data-pagefind-body] p,
+article[data-pagefind-body] li,
+article[data-pagefind-body] blockquote,
+article[data-pagefind-body] td,
+article[data-pagefind-body] th {
+	line-height: var(--reader-line-height);
+	letter-spacing: var(--reader-letter-spacing);
+}
+
+pre,
+code,
+kbd,
+samp {
+	font-family: var(--font-monospace-code);
+}
